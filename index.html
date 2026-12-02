@@ -466,6 +466,7 @@ footer a{color:var(--gold-2)}
         </select>
       </label>
       <label>Mensagem (opcional)<textarea name="mensagem" rows="3"></textarea></label>
+      <input type="text" name="empresa_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <label class="consent"><input type="checkbox" name="consentimento" required> <span>Autorizo a JU & GEO Comfort a entrar em contato comigo pelo WhatsApp sobre este orçamento, conforme a <a href="privacidade.html" data-keep-utm>Política de Privacidade</a>.</span></label>
       <p class="err" id="formErr">Preencha nome, WhatsApp, cidade e marque a autorização.</p>
       <button class="btn btn-wa" type="submit">Pedir orçamento</button>
@@ -523,6 +524,7 @@ var CONFIG = {
   whatsapp: "5581996126765",
   pixelId: "",          // [INSERIR ID do Pixel da Meta]
   ga4Id: "",            // [INSERIR ID do GA4, ex.: G-XXXXXXX]
+  leadsEndpoint: "",    // URL /exec do Apps Script da planilha de leads (ou webhook do CRM no futuro)
   msgPadrao: "Olá! Vi o sofá retrátil e reclinável de R$ 1.149,90 no site e quero saber mais."
 };
 
@@ -636,7 +638,17 @@ document.addEventListener('click', function(e){
   btn.addEventListener('click', function(){ trackLead('simulador', st.custom ? {tamanho:'sob medida', tecido:st.fabric} : {tamanho:st.size, tecido:st.fabric, value:st.price, currency:'BRL'}); });
 })();
 
-/* ===== FORMULÁRIO → WHATSAPP ===== */
+/* ===== ENVIO DO LEAD (planilha hoje; para trocar por CRM, mude só esta função ou o endpoint) ===== */
+function sendLead(data){
+  if(!CONFIG.leadsEndpoint) return;
+  var body=new URLSearchParams();
+  Object.keys(data).forEach(function(k){ body.append(k, data[k]==null?'':data[k]); });
+  UTM_KEYS.forEach(function(k){ body.append(k, utm[k]||''); });
+  body.append('pagina', location.href);
+  try{ fetch(CONFIG.leadsEndpoint,{method:'POST',mode:'no-cors',keepalive:true,body:body}); }catch(e){}
+}
+
+/* ===== FORMULÁRIO → PLANILHA + WHATSAPP ===== */
 document.getElementById('leadForm').addEventListener('submit', function(e){
   e.preventDefault();
   var f=e.target, d=new FormData(f), err=document.getElementById('formErr');
@@ -645,6 +657,7 @@ document.getElementById('leadForm').addEventListener('submit', function(e){
   err.style.display='none';
   var msg='Olá! Quero um orçamento.\nNome: '+d.get('nome')+'\nWhatsApp: '+d.get('whatsapp')+'\nCidade: '+d.get('cidade')+'\nProcuro: '+d.get('interesse')+(d.get('mensagem')?'\nMensagem: '+d.get('mensagem'):'');
   trackLead('formulario', {interesse: d.get('interesse')});
+  sendLead({nome:d.get('nome'), whatsapp:d.get('whatsapp'), cidade:d.get('cidade'), interesse:d.get('interesse'), mensagem:d.get('mensagem')||'', consentimento:'sim', empresa_site:d.get('empresa_site')||''});
   window.open(waLink(msg), '_blank');
 });
 </script>
