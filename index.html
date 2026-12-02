@@ -246,6 +246,17 @@ footer a{color:var(--gold-2)}
   *,*:before,*:after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none;filter:none}
 }
+.loja{display:grid;gap:18px;margin-top:26px}
+.loja-map{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(14,13,11,.45);background:var(--paper);min-height:300px}
+.loja-map iframe{display:block;width:100%;height:100%;min-height:300px;border:0}
+.loja-info{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:grid;gap:16px}
+.loja-info .li{display:flex;gap:14px;align-items:flex-start}
+.loja-info .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#FBF4E2,#F0E2BC);color:var(--gold-3)}
+.loja-info .ic svg{width:22px;height:22px}
+.loja-info b{display:block;font-size:1rem}
+.loja-info p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.loja-btns{display:grid;gap:10px;margin-top:4px}
+@media(min-width:900px){.loja{grid-template-columns:1.35fr 1fr;align-items:stretch}.loja-map,.loja-map iframe{min-height:460px}}
 </style>
 </head>
 <body>
@@ -400,7 +411,29 @@ footer a{color:var(--gold-2)}
       <figure class="rv d1"><img src="img/showroom-1.webp" alt="Sofás retráteis em cinza, vinho e bege na loja" loading="lazy"></figure>
       <figure class="rv d2"><img src="img/showroom-2.webp" alt="Sofás retráteis expostos na loja" loading="lazy"></figure>
     </div>
-    <p class="addr rv">Loja principal: Av. Brasil, 710, loja 3, Universitário, Caruaru. · <a href="https://maps.google.com/?q=Av.+Brasil,+710,+Universit%C3%A1rio,+Caruaru+-+PE" target="_blank" rel="noopener" data-lead="mapa">Ver no mapa</a></p>
+  </div>
+</section>
+
+<!-- LOJA + MAPA -->
+<section id="loja">
+  <div class="wrap">
+    <p class="eyebrow rv">Venha conhecer</p>
+    <h2 class="rv d1">Sente, reclina e escolha na nossa loja em Caruaru.</h2>
+    <div class="loja">
+      <div class="loja-map rv">
+        <iframe title="Mapa da loja JU &amp; GEO Comfort na Av. Brasil, 710, Caruaru" src="https://maps.google.com/maps?q=Av.+Brasil,+710,+Universit%C3%A1rio,+Caruaru+-+PE&amp;z=16&amp;hl=pt-BR&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="loja-info rv d1">
+        <div class="li"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>Loja principal</b><p>Av. Brasil, 710, loja 3<br>Universitário, Caruaru-PE</p></div></div>
+        <div class="li"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Horário</b><p>Segunda a sexta, das 8h às 18h<br>Sábado, das 8h às 12h</p></div></div>
+        <div class="li"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></span><div><b>Entrega na região</b><p>Caruaru e cidades próximas em até 15 dias. Pronta entrega conforme disponibilidade.</p></div></div>
+        <div class="li"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></span><div><b>4 lojas</b><p>Mais de 20 anos fazendo sofás para as famílias de Caruaru e região.</p></div></div>
+        <div class="loja-btns">
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+Brasil,+710,+Universit%C3%A1rio,+Caruaru+-+PE" target="_blank" rel="noopener" data-lead="mapa">Como chegar</a>
+          <a class="btn btn-wa" href="#" data-wa data-lead="loja">Falar com a loja no WhatsApp</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
